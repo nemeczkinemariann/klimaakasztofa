@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klíma Akasztófa – Online tanulói feladat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --teal-50: #f0fdfa;
+      --teal-700: #0f766e;
+      --teal-800: #115e59;
+      --teal-900: #134e4a;
+      --emerald-50: #ecfdf5;
+      --emerald-300: #6ee7b7;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065f46;
+      --emerald-900: #064e3b;
+      --emerald-950: #022c22;
+      --red-50: #fef2f2;
+      --red-200: #fecaca;
+      --red-300: #fca5a5;
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --red-900: #7f1d1d;
+      --red-950: #450a0a;
+      --amber-50: #fffbeb;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+      --amber-900: #78350f;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      margin: 0;
+    }
+
+    p { margin: 0; }
+
+    .hidden { display: none !important; }
+
+    .topbar {
+      width: 100%;
+      background: #fff;
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0.875rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+      background: none;
+      border: 0;
+      padding: 0;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-btn {
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 0.25rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-btn:hover { color: var(--slate-900); }
+    .nav-btn.active {
+      color: var(--teal-800);
+      border-bottom-color: var(--teal-700);
+      font-weight: 600;
+    }
+
+    .btn-logout {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      background: var(--slate-100);
+      border: 0;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-logout:hover { background: var(--slate-200); }
+
+    .gate-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 64rem;
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 1rem;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 1024px) {
+      .gate-card {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .gate-left {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .gate-left { padding: 3rem; }
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--slate-500);
+    }
+
+    .gate-title {
+      font-size: clamp(1.875rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+      margin-top: 1rem;
+    }
+
+    .gate-desc {
+      margin-top: 1rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--slate-600);
+      max-width: 28rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-800);
+      margin-bottom: 0.5rem;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 0.875rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-400);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .code-input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--slate-300);
+      background: #fff;
+      color: var(--slate-900);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .code-input:focus {
+      border-color: var(--teal-700);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+    }
+
+    .code-input.error {
+      border-color: var(--red-600);
+      background: var(--red-50);
+      color: var(--red-900);
+      animation: shake 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .code-input.success {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+    }
+
+    .help-text {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .help-text.error {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--red-700);
+    }
+
+    .help-text.success {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--emerald-700);
+    }
+
+    .btn-primary {
+      margin-top: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--teal-700);
+      border: 0;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--teal-800); }
+    .btn-primary:disabled { background: var(--slate-300); cursor: not-allowed; }
+
+    .gate-footer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--slate-100);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    .gate-right {
+      background: linear-gradient(155deg, #f0fdfa 0%, #e2e8f0 52%, #fef3c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      min-height: 260px;
+    }
+
+    .game-main {
+      flex: 1;
+      width: 100%;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-top: 0.25rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.875rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 0.5rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: var(--slate-100); }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .game-grid {
+        grid-template-columns: 4fr 8fr;
+      }
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .panel-right { padding: 2rem; }
+    }
+
+    .figure-box {
+      width: 100%;
+      max-width: 260px;
+      margin: 0 auto;
+      aspect-ratio: 4 / 4.2;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meter-wrap {
+      width: 100%;
+      max-width: 260px;
+      margin: 1rem auto 0;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      margin-bottom: 0.5rem;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meter-bars {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.375rem;
+    }
+
+    .meter-seg {
+      height: 0.5rem;
+      border-radius: 0.125rem;
+      background: var(--slate-200);
+      transition: background 0.15s;
+    }
+
+    .meter-seg.used { background: var(--red-600); }
+
+    .wrong-section {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .wrong-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      margin-top: 0.5rem;
+    }
+
+    .wrong-chip {
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      background: var(--red-50);
+      border: 1px solid var(--red-200);
+      color: var(--red-700);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .word-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .hint-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal-700);
+      cursor: pointer;
+    }
+    .hint-toggle:hover { color: var(--teal-800); }
+
+    .hint-box {
+      padding: 0.875rem;
+      border-radius: 0.75rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      font-size: 0.875rem;
+      color: var(--slate-700);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .word-board {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.25rem 0.75rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 0.75rem;
+    }
+
+    .word-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+
+    @media (min-width: 640px) {
+      .word-row { gap: 0.5rem; }
+    }
+
+    .letter-slot {
+      width: 2rem;
+      height: 2.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      border-bottom: 2px solid var(--slate-300);
+      background: #fff;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: transparent;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    @media (min-width: 640px) {
+      .letter-slot {
+        width: 2.5rem;
+        height: 3.25rem;
+        font-size: 1.5rem;
+      }
+    }
+
+    .letter-slot.revealed {
+      border-bottom-color: var(--teal-700);
+      color: var(--slate-900);
+    }
+
+    .letter-slot.won {
+      background: var(--emerald-50);
+      border-bottom-color: var(--emerald-600);
+      color: var(--emerald-800);
+    }
+
+    .input-section {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .letter-form-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .letter-input {
+      width: 6rem;
+      height: 3rem;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 0.75rem;
+      border: 2px solid var(--slate-300);
+      background: #fff;
+      color: var(--slate-900);
+      outline: none;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .letter-input:focus {
+      border-color: var(--teal-700);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+    }
+
+    .letter-input.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+    }
+
+    .letter-input.wrong {
+      border-color: var(--red-600);
+      background: var(--red-50);
+      color: var(--red-900);
+      animation: shake 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .letter-input.warn {
+      border-color: var(--amber-500);
+      background: var(--amber-50);
+      color: var(--amber-900);
+    }
+
+    .btn-check {
+      height: 3rem;
+      padding: 0 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--teal-700);
+      border: 0;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-check:hover { background: var(--teal-800); }
+    .btn-check:disabled { background: var(--slate-300); cursor: not-allowed; }
+
+    .feedback-area {
+      margin-top: 0.75rem;
+      min-height: 2.75rem;
+    }
+
+    .feedback-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.625rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .feedback-banner.correct {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+      color: var(--emerald-900);
+    }
+
+    .feedback-banner.wrong {
+      background: var(--red-50);
+      border-color: var(--red-500);
+      color: var(--red-900);
+    }
+
+    .feedback-banner.warn {
+      background: var(--amber-50);
+      border-color: var(--amber-400);
+      color: var(--amber-900);
+    }
+
+    .keyboard-section {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .keyboard-grid {
+      margin-top: 0.625rem;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.375rem;
+    }
+
+    @media (min-width: 640px) {
+      .keyboard-grid { grid-template-columns: repeat(9, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .keyboard-grid { grid-template-columns: repeat(12, 1fr); }
+    }
+
+    .key-btn {
+      position: relative;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      border: 1px solid var(--slate-300);
+      background: #fff;
+      color: var(--slate-800);
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .key-btn:hover:not(:disabled) {
+      border-color: var(--teal-700);
+      background: var(--teal-50);
+    }
+
+    .key-btn.correct {
+      background: var(--emerald-600);
+      border-color: var(--emerald-700);
+      color: #fff;
+      cursor: default;
+    }
+
+    .key-btn.wrong {
+      background: var(--red-600);
+      border-color: var(--red-700);
+      color: #fff;
+      cursor: default;
+    }
+
+    .key-mark {
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.625rem;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .outcome-card {
+      margin-top: 1.75rem;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      border: 1px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .outcome-card.won {
+      background: var(--emerald-50);
+      border-color: var(--emerald-300);
+    }
+
+    .outcome-card.lost {
+      background: var(--red-50);
+      border-color: var(--red-300);
+    }
+
+    .outcome-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .outcome-card.won .outcome-title { color: var(--emerald-950); }
+    .outcome-card.lost .outcome-title { color: var(--red-950); }
+
+    .outcome-fact {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--slate-800);
+    }
+
+    .video-callout {
+      padding: 0.875rem 1rem;
+      border-radius: 0.5rem;
+      background: #fff;
+      border: 1px solid var(--emerald-300);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--emerald-900);
+    }
+
+    .btn-restart-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--red-700);
+      border: 0;
+      border-radius: 0.75rem;
+      cursor: pointer;
+    }
+
+    .guide-card {
+      max-width: 48rem;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+
+    .guide-list {
+      margin: 1rem 0 1.5rem;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      color: var(--slate-700);
+      line-height: 1.6;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .code-input.error, .letter-input.wrong { animation: none; }
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+  <div id="gate-view">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand">Klíma Akasztófa</span>
+        <span style="font-size: 0.875rem; color: var(--slate-500); white-space: nowrap;">Online tanulói feladat</span>
+      </div>
+    </header>
+
+    <main class="gate-main">
+      <div class="gate-card">
+        <div class="gate-left">
+          <div>
+            <div class="meta-row">
+              <span>Környezetismeret</span>
+              <span aria-hidden="true">·</span>
+              <span>Klímavédelem</span>
+            </div>
+            <h1 class="gate-title">Lépj be a szókitaláló feladatba!</h1>
+            <p class="gate-desc">
+              Add meg a belépési kódot az akasztófa-játék indításához, és fejtsd meg a keresett két szóból álló fogalmat!
+            </p>
+          </div>
+
+          <form id="gate-form" novalidate>
+            <label for="access-code-input" class="form-label">Belépési kód</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              </span>
+              <input id="access-code-input" type="text" class="code-input" autocomplete="off" autofocus placeholder="Írd be a belépési kódot!" />
+            </div>
+            <p id="access-code-help" class="help-text">
+              Kis- és nagybetűvel beírva egyaránt elfogadott.
+            </p>
+            <button type="submit" class="btn-primary">
+              <span>Belépés a felületre</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <div class="gate-footer">
+            <span>Akasztófa feladat</span>
+            <span aria-hidden="true">·</span>
+            <span>Magyar ábécé támogatás</span>
+            <span aria-hidden="true">·</span>
+            <span>Azonnali visszajelzés</span>
+          </div>
+        </div>
+
+        <div class="gate-right" aria-hidden="true">
+          <svg viewBox="0 0 400 300" style="width: 100%; max-width: 360px; height: auto;" role="img">
+            <path d="M35 255 A165 165 0 0 1 365 255 Z" fill="#e2e8f0" />
+            <path d="M55 255 A145 145 0 0 1 345 255 Z" fill="#bae6fd" />
+            <circle cx="290" cy="145" r="34" fill="#fcd34d" opacity="0.85" />
+            <path d="M40 255 L95 165 L145 215 L185 178 L225 255 Z" fill="#f8fafc" />
+            <path d="M95 165 L118 205 L95 255 L40 255 Z" fill="#e0f2fe" />
+            <path d="M180 255 Q245 210 355 220 L355 255 Z" fill="#0f766e" />
+            <path d="M40 255 Q130 232 215 255 Z" fill="#0284c7" opacity="0.8" />
+            <line x1="275" y1="225" x2="275" y2="145" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+            <path d="M275 145 L252 132 M275 145 L298 134 M275 145 L274 170" stroke="#334155" stroke-width="3" stroke-linecap="round" />
+            <line x1="322" y1="222" x2="322" y2="158" stroke="#334155" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M322 158 L304 148 M322 158 L340 150 M322 158 L321 178" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="game-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" id="brand-btn" class="brand">Klíma Akasztófa</button>
+        <nav class="nav-links">
+          <button type="button" id="tab-play" class="nav-btn active">Játék</button>
+          <button type="button" id="tab-guide" class="nav-btn">Útmutató</button>
+        </nav>
+        <button type="button" id="logout-btn" class="btn-logout">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Kilépés</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <div id="play-panel">
+        <div class="toolbar">
+          <div>
+            <div class="meta-row">
+              <span>Környezetismeret</span>
+              <span aria-hidden="true">·</span>
+              <span class="mono">2 szó · 19 betű</span>
+            </div>
+            <h1 class="page-title">Találd ki a keresett fogalmat!</h1>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="mute-btn" class="btn-secondary">Hang be</button>
+            <button type="button" id="reset-btn" class="btn-secondary">Újrakezdés</button>
+          </div>
+        </div>
+
+        <div class="game-grid">
+          <section class="panel">
+            <div class="figure-box">
+              <svg id="hangman-svg" viewBox="0 0 220 230" style="width: 100%; height: 100%;" role="img" aria-label="Akasztófa állapota">
+                <line x1="24" y1="210" x2="136" y2="210" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+                <line x1="60" y1="210" x2="60" y2="26" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+                <line x1="60" y1="26" x2="152" y2="26" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+                <line x1="60" y1="58" x2="92" y2="26" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+                <line x1="152" y1="26" x2="152" y2="52" stroke="#64748B" stroke-width="3" stroke-linecap="round" />
+                <circle id="part-1" cx="152" cy="72" r="20" fill="none" stroke="#0F172A" stroke-width="4" class="hidden" />
+                <line id="part-2" x1="152" y1="92" x2="152" y2="146" stroke="#0F172A" stroke-width="4" stroke-linecap="round" class="hidden" />
+                <line id="part-3" x1="152" y1="106" x2="124" y2="132" stroke="#0F172A" stroke-width="4" stroke-linecap="round" class="hidden" />
+                <line id="part-4" x1="152" y1="106" x2="180" y2="132" stroke="#0F172A" stroke-width="4" stroke-linecap="round" class="hidden" />
+                <line id="part-5" x1="152" y1="146" x2="128" y2="184" stroke="#0F172A" stroke-width="4" stroke-linecap="round" class="hidden" />
+                <g id="part-6" class="hidden">
+                  <line x1="152" y1="146" x2="176" y2="184" stroke="#0F172A" stroke-width="4" stroke-linecap="round" />
+                  <path d="M143 67 L148 72 M148 67 L143 72 M156 67 L161 72 M161 67 L156 72" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="meter-wrap">
+              <div class="meter-head">
+                <span>Hibás próbálkozások</span>
+                <span id="mistakes-count" class="mono" style="font-weight: 600; color: var(--slate-900);">0 / 6</span>
+              </div>
+              <div id="meter-bars" class="meter-bars" aria-hidden="true"></div>
+            </div>
+
+            <div class="wrong-section">
+              <div class="meter-head" style="margin-bottom: 0;">
+                <span>Hibás betűk</span>
+                <span id="wrong-count" class="mono">0 db</span>
+              </div>
+              <div id="wrong-tiles" class="wrong-tiles">
+                <p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.375rem;">Még nincs hibás betű.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel panel-right">
+            <div>
+              <div class="word-header">
+                <span style="font-size: 0.75rem; font-weight: 600; color: var(--slate-500);">Kitalálandó fogalom (2 szó)</span>
+                <button type="button" id="hint-btn" class="hint-toggle">Segítség mutatása</button>
+              </div>
+
+              <div id="hint-box" class="hint-box hidden">
+                <strong>Segítség: </strong>Két szóból álló fogalom: a Föld átlaghőmérsékletének hosszú távú emelkedése.
+              </div>
+
+              <div id="word-board" class="word-board" aria-label="Kitalálandó fogalom betűhelyei"></div>
+            </div>
+
+            <div class="input-section">
+              <form id="letter-form" novalidate>
+                <label for="letter-guess-input" class="form-label">Írj be egy betűt!</label>
+                <div class="letter-form-row">
+                  <input id="letter-guess-input" type="text" class="letter-input" autocomplete="off" placeholder="pl. G" />
+                  <button type="submit" id="check-letter-btn" class="btn-check">Betű ellenőrzése</button>
+                </div>
+              </form>
+              <div id="feedback-area" class="feedback-area" aria-live="polite">
+                <p style="font-size: 0.75rem; color: var(--slate-500); padding: 0.5rem 0;">
+                  Ha jó a betű, a mező <strong style="color: var(--emerald-700);">zöldre</strong> vált; ha nem szerepel a kifejezésben, <strong style="color: var(--red-700);">pirosra</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div id="outcome-area" class="hidden"></div>
+
+            <div id="keyboard-section" class="keyboard-section">
+              <span style="display: block; font-size: 0.75rem; font-weight: 600; color: var(--slate-500);">Vagy válassz betűt a magyar ábécéből!</span>
+              <div id="keyboard-grid" class="keyboard-grid"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section id="guide-panel" class="guide-card hidden">
+        <h1 style="font-size: 1.5rem; font-weight: 700;">Játékszabály és használat</h1>
+        <p style="margin-top: 1rem; color: var(--slate-700); line-height: 1.6;">
+          A feladat célja, hogy kitaláld a keresett két szóból álló fogalmat, mielőtt az akasztófa-figura teljesen kirajzolódna.
+        </p>
+        <ol class="guide-list">
+          <li>Írj be egy magyar betűt az <strong>„Írj be egy betűt!”</strong> mezőbe, vagy kattints az alatta lévő ábécé gombok egyikére!</li>
+          <li>Ha a tippelt betű szerepel a kifejezésben, a mező és a betű <strong style="color: var(--emerald-700);">zöldre vált</strong>, és megjelenik a megfelelő helyeken.</li>
+          <li>Ha a betű nem szerepel benne, a mező és a betű <strong style="color: var(--red-700);">pirosra vált</strong>, és az akasztófa egy újabb eleme jelenik meg.</li>
+          <li>Legfeljebb <strong>6 hibás</strong> próbálkozásod van. Ha elakadsz, a <strong>„Segítség mutatása”</strong> gombbal kérhetsz egy rövid meghatározást.</li>
+        </ol>
+        <button type="button" id="back-to-game-btn" class="btn-primary" style="margin-top: 0;">Vissza a játékhoz</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const TARGET_WORDS = ["GLOBÁLIS", "FELMELEGEDÉS"];
+      const TARGET_LETTERS = Array.from("GLOBÁLISFELMELEGEDÉS");
+      const UNIQUE_TARGET = new Set(TARGET_LETTERS);
+      const ALPHABET = [
+        "A", "Á", "B", "C", "D", "E", "É", "F", "G", "H", "I", "Í",
+        "J", "K", "L", "M", "N", "O", "Ó", "Ö", "Ő", "P", "Q", "R",
+        "S", "T", "U", "Ú", "Ü", "Ű", "V", "W", "X", "Y", "Z"
+      ];
+      const ALPHABET_SET = new Set(ALPHABET);
+      const MAX_MISTAKES = 6;
+
+      let guessed = [];
+      let muted = false;
+      let showHint = false;
+      let justChecked = false;
+      let audioCtx = null;
+
+      function playTone(freq, dur, type, gainVal, delay) {
+        if (muted) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+          const now = audioCtx.currentTime + (delay || 0);
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function playEffect(kind) {
+        if (kind === "correct") {
+          playTone(587.33, 0.12, "sine", 0.08, 0);
+          playTone(783.99, 0.16, "sine", 0.07, 0.06);
+        } else if (kind === "wrong") {
+          playTone(220, 0.14, "triangle", 0.08, 0);
+          playTone(185, 0.18, "triangle", 0.06, 0.08);
+        } else if (kind === "win") {
+          playTone(523.25, 0.12, "sine", 0.08, 0);
+          playTone(659.25, 0.12, "sine", 0.08, 0.09);
+          playTone(783.99, 0.14, "sine", 0.08, 0.18);
+          playTone(1046.5, 0.28, "sine", 0.08, 0.27);
+        } else if (kind === "lose") {
+          playTone(293.66, 0.18, "triangle", 0.07, 0);
+          playTone(261.63, 0.18, "triangle", 0.07, 0.16);
+          playTone(220.0, 0.28, "triangle", 0.07, 0.32);
+        } else if (kind === "unlock") {
+          playTone(523.25, 0.1, "sine", 0.07, 0);
+          playTone(783.99, 0.18, "sine", 0.08, 0.08);
+        }
+      }
+
+      function isValidCode(raw) {
+        const norm = raw.trim().replace(/\s+/g, " ").toLocaleLowerCase("hu");
+        return norm === "klima27" || norm === "klíma27" || norm === "klima 27" || norm === "klíma 27";
+      }
+
+      function normalizeLetter(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        const first = Array.from(trimmed)[0].toLocaleUpperCase("hu");
+        return ALPHABET_SET.has(first) ? first : null;
+      }
+
+      const gateView = document.getElementById("gate-view");
+      const gameView = document.getElementById("game-view");
+      const gateForm = document.getElementById("gate-form");
+      const codeInput = document.getElementById("access-code-input");
+      const codeHelp = document.getElementById("access-code-help");
+
+      const playPanel = document.getElementById("play-panel");
+      const guidePanel = document.getElementById("guide-panel");
+      const tabPlay = document.getElementById("tab-play");
+      const tabGuide = document.getElementById("tab-guide");
+      const brandBtn = document.getElementById("brand-btn");
+      const backToGameBtn = document.getElementById("back-to-game-btn");
+      const logoutBtn = document.getElementById("logout-btn");
+      const muteBtn = document.getElementById("mute-btn");
+      const resetBtn = document.getElementById("reset-btn");
+      const hintBtn = document.getElementById("hint-btn");
+      const hintBox = document.getElementById("hint-box");
+      const wordBoard = document.getElementById("word-board");
+      const letterForm = document.getElementById("letter-form");
+      const letterInput = document.getElementById("letter-guess-input");
+      const checkBtn = document.getElementById("check-letter-btn");
+      const feedbackArea = document.getElementById("feedback-area");
+      const outcomeArea = document.getElementById("outcome-area");
+      const keyboardSection = document.getElementById("keyboard-section");
+      const keyboardGrid = document.getElementById("keyboard-grid");
+      const mistakesCount = document.getElementById("mistakes-count");
+      const meterBars = document.getElementById("meter-bars");
+      const wrongCount = document.getElementById("wrong-count");
+      const wrongTiles = document.getElementById("wrong-tiles");
+
+      function getStatus() {
+        const wrong = guessed.filter(function (l) { return !UNIQUE_TARGET.has(l); });
+        const won = TARGET_LETTERS.every(function (l) { return guessed.indexOf(l) !== -1; });
+        const lost = wrong.length >= MAX_MISTAKES && !won;
+        return won ? "won" : (lost ? "lost" : "playing");
+      }
+
+      function setTab(tab) {
+        if (tab === "play") {
+          playPanel.classList.remove("hidden");
+          guidePanel.classList.add("hidden");
+          tabPlay.classList.add("active");
+          tabGuide.classList.remove("active");
+        } else {
+          playPanel.classList.add("hidden");
+          guidePanel.classList.remove("hidden");
+          tabPlay.classList.remove("active");
+          tabGuide.classList.add("active");
+        }
+      }
+
+      function setFeedback(state, message) {
+        letterInput.classList.remove("correct", "wrong", "warn");
+        if (!state) {
+          feedbackArea.innerHTML = '<p style="font-size: 0.75rem; color: var(--slate-500); padding: 0.5rem 0;">Ha jó a betű, a mező <strong style="color: var(--emerald-700);">zöldre</strong> vált; ha nem szerepel a kifejezésben, <strong style="color: var(--red-700);">pirosra</strong>.</p>';
+          return;
+        }
+        const cls = state === "correct" ? "correct" : (state === "wrong" ? "wrong" : "warn");
+        letterInput.classList.add(cls);
+        const symbol = state === "correct" ? "✓" : (state === "wrong" ? "✕" : "!");
+        feedbackArea.innerHTML = '<div class="feedback-banner ' + cls + '"><strong>' + symbol + '</strong><span>' + message + '</span></div>';
+      }
+
+      function render() {
+        const status = getStatus();
+        const wrong = guessed.filter(function (l) { return !UNIQUE_TARGET.has(l); });
+        const strokeColor = status === "lost" ? "#DC2626" : (status === "won" ? "#059669" : "#0F172A");
+
+        for (let i = 1; i <= MAX_MISTAKES; i++) {
+          const el = document.getElementById("part-" + i);
+          if (wrong.length >= i) el.classList.remove("hidden");
+          else el.classList.add("hidden");
+
+          if (i < 6) {
+            el.setAttribute("stroke", strokeColor);
+          } else {
+            el.querySelectorAll("line, path").forEach(function (child) {
+              child.setAttribute("stroke", strokeColor);
+            });
+          }
+        }
+
+        mistakesCount.textContent = wrong.length + " / " + MAX_MISTAKES;
+        meterBars.innerHTML = "";
+        for (let i = 0; i < MAX_MISTAKES; i++) {
+          const seg = document.createElement("div");
+          seg.className = "meter-seg" + (i < wrong.length ? " used" : "");
+          meterBars.appendChild(seg);
+        }
+
+        wrongCount.textContent = wrong.length + " db";
+        if (wrong.length === 0) {
+          wrongTiles.innerHTML = '<p style="font-size: 0.75rem; color: var(--slate-400); margin-top: 0.375rem;">Még nincs hibás betű.</p>';
+        } else {
+          wrongTiles.innerHTML = "";
+          wrong.forEach(function (l) {
+            const chip = document.createElement("span");
+            chip.className = "wrong-chip";
+            chip.textContent = l;
+            wrongTiles.appendChild(chip);
+          });
+        }
+
+        wordBoard.innerHTML = "";
+        TARGET_WORDS.forEach(function (word) {
+          const row = document.createElement("div");
+          row.className = "word-row";
+          Array.from(word).forEach(function (ch) {
+            const slot = document.createElement("div");
+            const isGuessed = guessed.indexOf(ch) !== -1;
+            slot.className = "letter-slot" + (status === "won" ? " won" : (isGuessed ? " revealed" : ""));
+            slot.textContent = isGuessed ? ch : "_";
+            row.appendChild(slot);
+          });
+          wordBoard.appendChild(row);
+        });
+
+        letterInput.disabled = status !== "playing";
+        checkBtn.disabled = status !== "playing";
+
+        if (status === "won") {
+          keyboardSection.classList.add("hidden");
+          outcomeArea.classList.remove("hidden");
+          outcomeArea.innerHTML =
+            '<div class="outcome-card won">' +
+              '<h2 class="outcome-title">Sikeres megfejtés: GLOBÁLIS FELMELEGEDÉS!</h2>' +
+              '<div class="outcome-fact">' +
+                '<p style="font-weight: 700; color: var(--slate-900); margin-bottom: 0.375rem;">Mi a globális felmelegedés?</p>' +
+                '<p>A globális felmelegedés a Föld légkörének és óceánjainak hosszú távú, folyamatos átlaghőmérséklet-emelkedése. Legfőbb oka az emberi tevékenység — például a fosszilis energiahordozók elégetése és az erdőirtás —, amely megnöveli az üvegházhatású gázok arányát a légkörben, és felerősíti a természetes üvegházhatást. Következményei közé tartozik a gleccserek olvadása, a tengerszint emelkedése, valamint a gyakoribb hőhullámok és aszályok.</p>' +
+              '</div>' +
+              '<p class="video-callout">Most ismerjétek meg a szélsőséges időjárás és a globális felmelegedés kapcsolatát! Nézzétek meg a videót!</p>' +
+              '<div><button type="button" id="win-reset-btn" class="btn-primary" style="margin-top: 0;">Újrajátszás</button></div>' +
+            '</div>';
+          document.getElementById("win-reset-btn").addEventListener("click", resetGame);
+        } else if (status === "lost") {
+          keyboardSection.classList.add("hidden");
+          outcomeArea.classList.remove("hidden");
+          outcomeArea.innerHTML =
+            '<div class="outcome-card lost">' +
+              '<h2 class="outcome-title">Nem sikerült a feladat megoldása!</h2>' +
+              '<p style="font-size: 0.875rem; color: var(--red-900); line-height: 1.5;">Elfogytak a próbálkozások, ezért a megoldás nem jelenik meg. Kezdd újra a feladatot!</p>' +
+              '<div><button type="button" id="lost-reset-btn" class="btn-restart-red">Kezdd újra!</button></div>' +
+            '</div>';
+          const lostResetBtn = document.getElementById("lost-reset-btn");
+          lostResetBtn.addEventListener("click", resetGame);
+          lostResetBtn.focus();
+        } else {
+          outcomeArea.classList.add("hidden");
+          outcomeArea.innerHTML = "";
+          keyboardSection.classList.remove("hidden");
+          keyboardGrid.innerHTML = "";
+          ALPHABET.forEach(function (letter) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isUsed = guessed.indexOf(letter) !== -1;
+            const isRight = isUsed && UNIQUE_TARGET.has(letter);
+            const isWrong = isUsed && !UNIQUE_TARGET.has(letter);
+            btn.className = "key-btn" + (isRight ? " correct" : (isWrong ? " wrong" : ""));
+            btn.disabled = isUsed;
+            btn.innerHTML = "<span>" + letter + "</span>" + (isRight ? '<span class="key-mark">✓</span>' : (isWrong ? '<span class="key-mark">✕</span>' : ""));
+            btn.addEventListener("click", function () {
+              submitLetter(letter, false);
+            });
+            keyboardGrid.appendChild(btn);
+          });
+        }
+      }
+
+      function submitLetter(raw, fromInput) {
+        if (getStatus() !== "playing") return;
+        const normalized = normalizeLetter(raw);
+        if (!normalized) {
+          setFeedback("warn", "Kérlek, egy érvényes magyar betűt írj be (A–Z, á, é, í, ó, ö, ő, ú, ü, ű)!");
+          return;
+        }
+        if (guessed.indexOf(normalized) !== -1) {
+          setFeedback("warn", "A(z) „" + normalized + "” betűt már próbáltad.");
+          if (fromInput) {
+            letterInput.value = normalized;
+            justChecked = true;
+            letterInput.select();
+          }
+          return;
+        }
+        guessed.push(normalized);
+        const isRight = UNIQUE_TARGET.has(normalized);
+        const status = getStatus();
+
+        if (isRight) {
+          setFeedback("correct", "„" + normalized + "” — Jó betű! Szerepel a kifejezésben.");
+          playEffect(status === "won" ? "win" : "correct");
+        } else {
+          setFeedback("wrong", "„" + normalized + "” — Nem jó betű! Ez a betű nincs benne.");
+          playEffect(status === "lost" ? "lose" : "wrong");
+        }
+
+        letterInput.value = normalized;
+        justChecked = true;
+        if (fromInput) {
+          requestAnimationFrame(function () { letterInput.select(); });
+        }
+        render();
+      }
+
+      function resetGame() {
+        guessed = [];
+        letterInput.value = "";
+        justChecked = false;
+        showHint = false;
+        hintBox.classList.add("hidden");
+        hintBtn.textContent = "Segítség mutatása";
+        setFeedback(null, "");
+        render();
+        requestAnimationFrame(function () { letterInput.focus(); });
+      }
+
+      gateForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (isValidCode(codeInput.value)) {
+          codeInput.classList.remove("error");
+          codeInput.classList.add("success");
+          codeHelp.className = "help-text success";
+          codeHelp.textContent = "Sikeres belépés, a feladat betöltése...";
+          playEffect("unlock");
+          setTimeout(function () {
+            gateView.classList.add("hidden");
+            gameView.classList.remove("hidden");
+            render();
+            letterInput.focus();
+          }, 260);
+        } else {
+          codeInput.classList.remove("success");
+          codeInput.classList.add("error");
+          codeHelp.className = "help-text error";
+          codeHelp.textContent = "Hibás belépési kód. Kérlek, ellenőrizd és próbáld újra!";
+        }
+      });
+
+      codeInput.addEventListener("input", function () {
+        codeInput.classList.remove("error", "success");
+        codeHelp.className = "help-text";
+        codeHelp.textContent = "Kis- és nagybetűvel beírva egyaránt elfogadott.";
+      });
+
+      letterForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (getStatus() !== "playing") return;
+        if (!letterInput.value.trim()) {
+          setFeedback("warn", "Írj be egy betűt a mezőbe az ellenőrzéshez!");
+          letterInput.focus();
+          return;
+        }
+        submitLetter(letterInput.value, true);
+      });
+
+      letterInput.addEventListener("input", function () {
+        const raw = letterInput.value;
+        if (!raw) {
+          justChecked = false;
+          setFeedback(null, "");
+          return;
+        }
+        const chars = Array.from(raw);
+        let nextChar = chars[chars.length - 1];
+        if (chars.length > 1 && justChecked) {
+          nextChar = chars[chars.length - 1];
+        }
+        justChecked = false;
+        letterInput.value = nextChar.toLocaleUpperCase("hu");
+        setFeedback(null, "");
+      });
+
+      hintBtn.addEventListener("click", function () {
+        showHint = !showHint;
+        hintBox.classList.toggle("hidden", !showHint);
+        hintBtn.textContent = showHint ? "Segítség elrejtése" : "Segítség mutatása";
+      });
+
+      muteBtn.addEventListener("click", function () {
+        muted = !muted;
+        muteBtn.textContent = muted ? "Némítva" : "Hang be";
+      });
+
+      resetBtn.addEventListener("click", resetGame);
+      tabPlay.addEventListener("click", function () { setTab("play"); });
+      brandBtn.addEventListener("click", function () { setTab("play"); });
+      backToGameBtn.addEventListener("click", function () { setTab("play"); });
+      tabGuide.addEventListener("click", function () { setTab("guide"); });
+
+      logoutBtn.addEventListener("click", function () {
+        gameView.classList.add("hidden");
+        gateView.classList.remove("hidden");
+        codeInput.value = "";
+        codeInput.classList.remove("error", "success");
+        codeHelp.className = "help-text";
+        codeHelp.textContent = "Kis- és nagybetűvel beírva egyaránt elfogadott.";
+        resetGame();
+        setTab("play");
+        codeInput.focus();
+      });
+
+      window.addEventListener("keydown", function (e) {
+        if (gameView.classList.contains("hidden")) return;
+        if (playPanel.classList.contains("hidden")) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (document.activeElement === letterInput) return;
+        if (getStatus() === "playing" && e.key.length === 1) {
+          const norm = normalizeLetter(e.key);
+          if (norm) {
+            e.preventDefault();
+            submitLetter(norm, false);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
